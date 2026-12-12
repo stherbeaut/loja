@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sther Beaut</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito:wght@400;600&display=swap">
+<style>
+:root{--bg:#fbe3e4;--card:#fff7f6;--ink:#6b2e2a;--gold:#b5654a;--pink:#f6b8bc;--line:#e9bfb8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2b1517;--card:#3a1f21;--ink:#f6dcd8;--gold:#e0987c;--pink:#5a2c31;--line:#5d3438;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2b1517;--card:#3a1f21;--ink:#f6dcd8;--gold:#e0987c;--pink:#5a2c31;--line:#5d3438;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+header{text-align:center;padding:28px 16px 8px}
+header img{width:150px;height:150px;border-radius:50%;box-shadow:0 0 0 3px var(--gold)}
+h1{font:600 34px/1.1 "Cormorant Garamond",Georgia,serif;margin:14px 0 4px;color:var(--gold)}
+header p{margin:0;font-style:italic}
+main{max-width:900px;margin:0 auto;padding:16px}
+h2{font:600 24px "Cormorant Garamond",Georgia,serif;margin:20px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:1;background:var(--pink);display:flex;align-items:center;justify-content:center;font-size:42px}
+.ph img{width:100%;height:100%;object-fit:cover}
+.info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.nm{font-weight:600}
+.pr{color:var(--gold);font:600 20px "Cormorant Garamond",Georgia,serif}
+.btn,button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:9px 14px;background:var(--gold);color:#fff;text-decoration:none;text-align:center}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.card .btn{margin-top:auto}
+.empty{padding:24px;text-align:center;border:1px dashed var(--line);border-radius:14px}
+footer{text-align:center;padding:24px 16px 40px}
+footer a{color:var(--gold)}
+#fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:none;box-shadow:0 2px 8px #0003}
+#admin{display:none;max-width:900px;margin:0 auto;padding:0 16px}
+#admin.on{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.box label{display:block;font-weight:600;margin:8px 0 4px}
+input{font:inherit;width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:8px;align-items:center;margin:8px 0}
+.row input{flex:1;min-width:0}.row input.p{flex:0 0 100px}
+.row .t{width:44px;height:44px;border-radius:8px;object-fit:cover;background:var(--pink)}
+#msg{margin:8px 0;font-weight:600}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+select,textarea{font:inherit;width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.pay{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.pay .box{max-width:420px;width:100%;margin:0;max-height:90vh;overflow:auto}
+.pay .btn,.pay button{display:block;width:100%;margin-top:8px}
+.ph{position:relative}.heart{position:absolute;top:6px;right:6px;width:36px;height:36px;padding:0;border-radius:50%;background:var(--card);color:var(--gold);font-size:20px;line-height:1}section{margin-top:8px}small{opacity:.8}
+#cartbar{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:none;box-shadow:0 2px 8px #0003;z-index:5}.pay .q{width:36px;margin:0;padding:6px 0;display:inline-block}.card .pixb{margin-top:auto}.card .pixb+.btn{margin-top:6px;background:transparent;color:var(--ink);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+<img src="logo.jpg" alt="Logo Sther Beaut">
+<h1>Sther Beaut</h1>
+<p>Realce o que há de mais lindo em você</p>
+</header>
+<main>
+<div class="row"><h2 style="flex:1">Nossos produtos</h2><button id="favf" type="button" class="alt"></button></div>
+<div id="app" class="grid"></div>
+<section id="rev"></section>
+<section id="contact"></section>
+</main>
+<footer>Pedidos e dúvidas: <a href="https://instagram.com/sther_beaut" target="_blank" rel="noopener">@sther_beaut</a></footer>
+<button id="cartbar" type="button"></button>
+
+<script>
+var S={items:[],reviews:[]};
+var app=document.getElementById('app'),adm=document.getElementById('admin'),fab=document.getElementById('fab');
+function el(t,a,x){var e=document.createElement(t);if(a)for(var k in a)e[k]=a[k];if(x!==undefined)e.textContent=x;return e}
+function brl(n){return Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function crc(s){var c=0xFFFF;for(var i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(var j=0;j<8;j++)c=c&0x8000?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
+function fld(i,v){return i+String(v.length).padStart(2,'0')+v}
+function clean(s,n){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase().slice(0,n)||'LOJA'}
+function pixCode(v){var p=fld('00','01')+fld('26',fld('00','br.gov.bcb.pix')+fld('01',S.pix.trim()))+fld('52','0000')+fld('53','986')+fld('54',v.toFixed(2))+fld('58','BR')+fld('59',clean(S.pixName||'Sther Beaut',25))+fld('60',clean(S.pixCity||'Brasil',15))+fld('62',fld('05','***'))+'6304';return p+crc(p)}
+var cart={},cb=document.getElementById('cartbar');
+function cItems(){return S.items.filter(function(x){return cart[x.id]>0})}
+function cTotal(){return cItems().reduce(function(t,x){return t+x.price*cart[x.id]},0)}
+function barUpd(){var n=0;cItems().forEach(function(x){n+=cart[x.id]});cb.style.display=n?'block':'none';cb.textContent='Carrinho ('+n+') - '+brl(cTotal())}
+function addCart(it){cart[it.id]=(cart[it.id]||0)+1;barUpd()}
+function modal(){var m=el('div',{className:'pay',role:'dialog'}),b=el('div',{className:'box'});m.appendChild(b);document.body.appendChild(m);return [m,b]}
+function openCart(){
+ var r=modal(),m=r[0],b=r[1],nm=el('input',{placeholder:'Seu nome',autocomplete:'name'});
+ function draw(){b.replaceChildren();b.appendChild(el('h2',0,'Seu carrinho'));
+  var its=cItems();if(!its.length){m.remove();barUpd();return}
+  its.forEach(function(x){var row=el('div',{className:'row'}),mi=el('button',{type:'button',className:'alt q',title:'Menos um'},'-'),pl=el('button',{type:'button',className:'alt q',title:'Mais um'},'+');
+   mi.onclick=function(){cart[x.id]--;barUpd();draw()};pl.onclick=function(){cart[x.id]++;barUpd();draw()};
+   row.append(el('span',{style:'flex:1'},x.name),mi,el('span',0,String(cart[x.id])),pl,el('span',0,brl(x.price*cart[x.id])));b.appendChild(row)});
+  b.append(el('h2',0,'Total: '+brl(cTotal())),nm);
+  var go=el('button',{type:'button'},'Finalizar pedido'),cl=el('button',{type:'button',className:'alt'},'Continuar comprando');
+  go.onclick=function(){m.remove();checkout(nm.value.trim())};cl.onclick=function(){m.remove()};b.append(go,cl)}
+ draw()}
+function copyTxt(t,btn){var ok=function(){btn.textContent='Copiado'};try{navigator.clipboard.writeText(t).then(ok,function(){btn.textContent='Selecione e copie manualmente'})}catch(e){btn.textContent='Selecione e copie manualmente'}}
+function sendOrder(num,name,items,total){var f=S.form;if(!f||!f.url)return;var b=new URLSearchParams();b.append(f.num,num);b.append(f.name,name||'');b.append(f.items,items);b.append(f.total,total);try{fetch(f.url,{method:'POST',mode:'no-cors',body:b})}catch(e){}}
+function checkout(name){
+ var its=cItems(),tot=cTotal(),num='SB'+String(Date.now()).slice(-6),d=new Date().toLocaleString('pt-BR');
+ var lines=its.map(function(x){return cart[x.id]+'x '+x.name+' - '+brl(x.price*cart[x.id])});
+ var txt='Pedido '+num+' ('+d+')\n'+(name?'Cliente: '+name+'\n':'')+lines.join('\n')+'\nTotal: '+brl(tot);
+ sendOrder(num,name,lines.join(' | '),brl(tot));
+ var r=modal(),m=r[0],b=r[1];
+ b.append(el('h2',0,'Pedido '+num),el('p',0,d+(name?' - '+name:'')));
+ lines.forEach(function(t){b.appendChild(el('div',0,t))});
+ b.append(el('h2',0,'Total: '+brl(tot)),el('p',0,'Pagamento: aguardando confirmação da loja.'));
+ if(S.pix){var ta=el('textarea',{readOnly:true,value:pixCode(tot),rows:4}),cp=el('button',{type:'button'},'Copiar código Pix');cp.onclick=function(){copyTxt(ta.value,cp)};b.append(el('p',0,'Pague por Pix copia e cola. Chave: '+S.pix),ta,cp)}
+ var w=(S.whats||'').replace(/\D/g,'');
+ if(w){b.appendChild(el('a',{className:'btn',href:'https://wa.me/55'+w.replace(/^55/,'')+'?text='+encodeURIComponent(txt+'\nVou enviar o comprovante do Pix em seguida.'),target:'_blank',rel:'noopener'},'Enviar pedido pelo WhatsApp'))}
+ else{var cs=el('button',{type:'button'},'Copiar resumo do pedido');cs.onclick=function(){copyTxt(txt,cs)};b.appendChild(cs)}
+ b.appendChild(el('p',0,'Guarde esta tela como comprovante do pedido. Quando receber, volte ao site e avalie a loja.'));
+ var fc=el('button',{type:'button',className:'alt'},'Fechar');fc.onclick=function(){cart={};barUpd();m.remove()};b.appendChild(fc)}
+cb.onclick=openCart;
+var favs=[],onlyFav=false,fb=document.getElementById('favf');
+try{favs=JSON.parse(localStorage.getItem('sb_fav')||'[]')}catch(e){}
+function favBtn(){fb.textContent=onlyFav?'Ver todos':'Ver favoritos ('+favs.length+')'}
+function toggleFav(id){var k=favs.indexOf(id);if(k>-1)favs.splice(k,1);else favs.push(id);try{localStorage.setItem('sb_fav',JSON.stringify(favs))}catch(e){}favBtn();render()}
+fb.onclick=function(){onlyFav=!onlyFav;favBtn();render()};favBtn();
+function waOpen(t){var w=(S.whats||'').replace(/\D/g,'').replace(/^55/,'');window.open(w?'https://wa.me/55'+w+'?text='+encodeURIComponent(t):'https://instagram.com/sther_beaut','_blank','noopener')}
+function stars(n){return '★'.repeat(n)+'☆'.repeat(5-n)}
+function drawRev(){
+ var s=document.getElementById('rev'),rs=S.reviews||[];s.replaceChildren();s.appendChild(el('h2',0,'Avaliações'));
+ if(rs.length){var avg=rs.reduce(function(t,r){return t+r.stars},0)/rs.length;s.appendChild(el('p',0,stars(Math.round(avg))+'  '+avg.toFixed(1).replace('.',',')+' de 5 ('+rs.length+')'));
+  rs.forEach(function(r){var d=el('div',{className:'box'});d.append(el('div',{className:'pr'},stars(r.stars)),el('div',0,r.text),el('small',0,'- '+r.name));s.appendChild(d)})}
+ else s.appendChild(el('p',0,'Seja a primeira pessoa a avaliar a loja depois de receber seu pedido.'));
+ var f=el('div',{className:'box'}),n=el('input',{placeholder:'Seu nome'}),st=el('select'),tx=el('textarea',{rows:3,placeholder:'Como foi sua compra?'}),go=el('button',{type:'button'},'Enviar avaliação pelo WhatsApp');
+ for(var k=5;k>=1;k--)st.appendChild(el('option',{value:k},k+' estrelas'));
+ go.onclick=function(){waOpen('Avaliação da loja: '+stars(+st.value)+'\n'+(tx.value||'')+'\n- '+(n.value||'Cliente'))};
+ f.append(el('h2',0,'Avaliar a loja'),n,st,tx,go);s.appendChild(f)}
+function drawContact(){
+ var s=document.getElementById('contact');s.replaceChildren();s.appendChild(el('h2',0,'Fale com a loja'));
+ var b=el('div',{className:'box'}),n=el('input',{placeholder:'Seu nome'}),tx=el('textarea',{rows:3,placeholder:'Sua mensagem'}),w=el('button',{type:'button'},'Enviar pelo WhatsApp');
+ w.onclick=function(){if(tx.value.trim())waOpen('Olá! Sou '+(n.value||'cliente')+'.\n'+tx.value)};b.append(n,tx,w);
+ if(S.email){var m=el('button',{type:'button',className:'alt'},'Enviar por e-mail');m.onclick=function(){location.href='mailto:'+S.email+'?subject='+encodeURIComponent('Contato pelo site')+'&body='+encodeURIComponent((n.value?n.value+': ':'')+tx.value)};b.appendChild(m)}
+ s.appendChild(b)}
+function link(it){var t=encodeURIComponent('Olá! Quero o produto: '+it.name+' ('+brl(it.price)+')');
+ var w=(S.whats||'').replace(/\D/g,'');return w?'https://wa.me/55'+w.replace(/^55/,'')+'?text='+t:'https://instagram.com/sther_beaut'}
+function render(){
+ app.replaceChildren();
+ if(!S.items.length){app.className='';app.appendChild(el('div',{className:'empty'},'Novos produtos chegando em breve. Chame a gente no Instagram!'));return}
+ app.className='grid';
+ S.items.filter(function(x){return !onlyFav||favs.indexOf(x.id)>-1}).forEach(function(it){
+  var c=el('div',{className:'card'}),p=el('div',{className:'ph'});
+  if(it.img){var im=el('img',{src:it.img,alt:it.name,loading:'lazy'});p.appendChild(im)}else p.textContent='💄';
+  var i=el('div',{className:'info'});
+  i.append(el('div',{className:'nm'},it.name),el('div',{className:'pr'},it.price>0?brl(it.price):'Preço em breve'));
+  var b=el('a',{className:'btn',href:link(it),target:'_blank',rel:'noopener'},S.whats?'Pedir pelo WhatsApp':'Pedir pelo Instagram');
+  if(it.price>0){var ab=el('button',{type:'button',className:'pixb'},'Adicionar ao carrinho');ab.onclick=function(){addCart(it)};i.appendChild(ab)}var hb=el('button',{type:'button',className:'heart',title:'Salvar nos favoritos'},favs.indexOf(it.id)>-1?'♥':'♡');hb.onclick=function(){toggleFav(it.id)};p.appendChild(hb);c.append(p,i);app.appendChild(c)})}
+function carregar(){fetch('loja.json?v='+Date.now()).then(function(r){return r.json()}).then(function(d){S=d;render();drawRev();drawContact()}).catch(function(){app.textContent='N\u00e3o foi poss\u00edvel carregar os produtos agora.'})}
+carregar();
+</script>
+</body>
+</html>
