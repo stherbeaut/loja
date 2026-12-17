@@ -148,5 +148,6 @@ function render(){
 function carregar(){fetch('loja.json?v='+Date.now()).then(function(r){return r.json()}).then(function(d){S=d;render();drawRev();drawContact()}).catch(function(){app.textContent='N\u00e3o foi poss\u00edvel carregar os produtos agora.'})}
 carregar();
 </script>
+<div style="height: 100px;" aria-hidden="true"></div>
 </body>
 </html>
