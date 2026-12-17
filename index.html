@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sther Beaut</title>
+<title>Sther Beauty</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito:wght@400;600&display=swap">
 <style>
 :root{--bg:#fbe3e4;--card:#fff7f6;--ink:#6b2e2a;--gold:#b5654a;--pink:#f6b8bc;--line:#e9bfb8;
@@ -53,8 +53,8 @@ select,textarea{font:inherit;width:100%;padding:9px 10px;border-radius:10px;bord
 </head>
 <body>
 <header>
-<img src="logo.jpg" alt="Logo Sther Beaut">
-<h1>Sther Beaut</h1>
+<img src="logo.jpg" alt="Logo Sther Beauty">
+<h1>Sther Beauty</h1>
 <p>Realce o que há de mais lindo em você</p>
 </header>
 <main>
@@ -74,7 +74,7 @@ function brl(n){return Number(n||0).toLocaleString('pt-BR',{style:'currency',cur
 function crc(s){var c=0xFFFF;for(var i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(var j=0;j<8;j++)c=c&0x8000?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
 function fld(i,v){return i+String(v.length).padStart(2,'0')+v}
 function clean(s,n){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase().slice(0,n)||'LOJA'}
-function pixCode(v){var p=fld('00','01')+fld('26',fld('00','br.gov.bcb.pix')+fld('01',S.pix.trim()))+fld('52','0000')+fld('53','986')+fld('54',v.toFixed(2))+fld('58','BR')+fld('59',clean(S.pixName||'Sther Beaut',25))+fld('60',clean(S.pixCity||'Brasil',15))+fld('62',fld('05','***'))+'6304';return p+crc(p)}
+function pixCode(v){var p=fld('00','01')+fld('26',fld('00','br.gov.bcb.pix')+fld('01',S.pix.trim()))+fld('52','0000')+fld('53','986')+fld('54',v.toFixed(2))+fld('58','BR')+fld('59',clean(S.pixName||'Sther Beauty',25))+fld('60',clean(S.pixCity||'Brasil',15))+fld('62',fld('05','***'))+'6304';return p+crc(p)}
 var cart={},cb=document.getElementById('cartbar');
 function cItems(){return S.items.filter(function(x){return cart[x.id]>0})}
 function cTotal(){return cItems().reduce(function(t,x){return t+x.price*cart[x.id]},0)}
